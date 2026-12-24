@@ -23,7 +23,7 @@ def download_from_kaggle(target_dir: Path) -> None:
 
 
 def upload_csvs_to_volume(local_dir: Path, volume_dir: str) -> None:
-    host = os.environ["DATABRICKS_SERVER_HOSTNAME"].strip()
+    host = os.environ["DATABRICKS_HOSTNAME"].strip()
     token = os.environ["DATABRICKS_TOKEN"].strip()
 
     host_url = host if host.startswith("http") else f"https://{host}"
