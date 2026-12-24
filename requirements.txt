@@ -1,0 +1,4 @@
+databricks-sdk
+python-dotenv
+kaggle
+dbt-databricks==1.13.2
