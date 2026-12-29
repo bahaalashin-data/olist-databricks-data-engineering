@@ -27,13 +27,20 @@ dbt Core Transformations (Bronze → Silver → Gold)
 ```text
 olist-databricks-data-engineering/
 ├── scripts/
-│   └── upload_raw_to_volume.py   # Downloads Olist CSVs from Kaggle & uploads to Databricks Volume
-├── .env                          # Local secrets (excluded from Git)
-├── .gitignore                    # Ignores .env, raw data/, .venv/
-├── requirements.txt              # Python dependencies
+│   ├── upload_raw_to_volume.py      # Downloads Olist CSVs from Kaggle & uploads them to the Volume
+│   └── sql/
+│       └── bronze/
+│           └── load_olist_bronze.sql  # Creates the Bronze tables (run in Databricks SQL Editor)
+├── olist_dbt/
+│   ├── dbt_project.yml              # dbt configuration
+│   └── models/
+│       ├── _sources.yml             # Bronze source definitions
+│       ├── _models.yml              # Model docs & data tests
+│       └── staging/                 # Silver staging models (stg_*.sql)
+├── .gitignore
+├── requirements.txt
 └── README.md
 ```
-
 ---
 
 ## Prerequisites
@@ -82,8 +89,9 @@ This script downloads the 9 Olist CSV files and uploads them to `/Volumes/worksp
 
 ## Roadmap
 
-- [x] Ingest 9 Olist raw CSV files into Databricks Managed Volume
+- [x] Ingest 9 Olist raw CSV files into a Databricks Managed Volume
 - [x] Configure `.gitignore` and version control on GitHub
-- [ ] Create Bronze tables from landing CSV files in Databricks
-- [ ] Initialize and configure `dbt Core` project for Silver & Gold transformations
-- [ ] Add data quality tests and documentation in dbt
+- [x] Create Bronze tables from the landing CSV files
+- [x] Initialize the dbt Core project
+- [x] Build Silver staging models
+- [x] Add dbt data tests and model documentation (`dbt build` passing)
