@@ -1,0 +1,138 @@
+version : 2
+models:
+  - name: stg_orders
+    description: "This model represents the orders data from the Olist dataset, including order ID, customer ID, order status, and order date."
+    columns:
+      - name: order_id
+        description: "The unique identifier for each order."
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_id
+        description: "The unique identifier for each customer associated with the order."
+        data_tests:
+          - not_null
+      - name: order_status
+        description: "The current status of the order."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'shipped', 'canceled', 'invoiced', 'processing', 'unavailable', 'created', 'approved']
+  - name: stg_customers
+    description: "This model represents the customers data from the Olist dataset, including customer ID, customer unique ID, and customer zip code prefix."
+    columns:
+      - name: customer_id
+        description: "The unique identifier for each customer."
+        data_tests:
+          - not_null
+          - unique
+      - name: customer_unique_id
+        description: "A unique identifier for each customer, which may be different from the customer ID."
+        data_tests:
+          - not_null
+      - name : state
+        description: "The state in which the customer is located."
+        data_tests:
+          - not_null       
+  - name: stg_geolocation
+    description: "This model represents the geolocation data from the Olist dataset, including zip code prefix and city."
+    columns:
+      - name: zip_code_prefix
+        description: "The zip code prefix for each geolocation entry."
+        data_tests:
+          - not_null
+  - name: stg_order_items
+    description: "This model represents the order items data from the Olist dataset, including order ID, product ID, and seller ID."
+    columns:
+      - name: order_id
+        description: "The unique identifier for each order."
+        data_tests:
+          - not_null
+      - name : order_item_id
+        description: "The unique identifier for each item in an order."
+        data_tests:
+          - not_null    
+      - name: product_id
+        description: "The unique identifier for each product."
+        data_tests:
+          - not_null
+      - name: seller_id
+        description: "The unique identifier for each seller."
+        data_tests:
+          - not_null
+      - name: shipping_limit_at
+        description: "The date by which the order must be shipped."
+        data_tests:
+          - not_null    
+  - name: stg_order_payments
+    description: "This model represents the payments data from the Olist dataset, including order ID, payment type, payment value, and payment installment count."
+    columns:
+      - name: order_id
+        description: "The unique identifier for each order."
+        data_tests:
+          - not_null
+      - name: payment_type
+        description: "The type of payment used for the order."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['credit_card', 'boleto', 'voucher', 'debit_card', 'not_defined']
+      - name: payment_value_usd
+        description: "The total value of the payment for the order in USD."
+        data_tests:
+          - not_null
+  - name: stg_order_reviews
+    description: "This model represents the order reviews data from the Olist dataset, including review ID, order ID, review score, and review comment."
+    columns:
+      - name: review_id
+        description: "The unique identifier for each review."
+        data_tests:
+          - not_null
+          - unique:
+              config:
+                severity: warn
+      - name: order_id
+        description: "The unique identifier for the order associated with the review."
+        data_tests:
+          - not_null
+      - name: review_score
+        description: "The score given in the review, typically on a scale from 1 to 5."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+  - name: stg_products
+    description: "This model represents the products data from the Olist dataset, including product ID, product category name, and product name."
+    columns:
+      - name: product_id
+        description: "The unique identifier for each product."
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_source_category_translation
+    description: "This model represents the product category name translations from the Olist dataset, including product category name in Portuguese and its corresponding translation in English."
+    columns:
+      - name: product_category_name
+        description: "The name of the product category in Portuguese."
+        data_tests:
+          - not_null
+          - unique
+      - name: product_category_name_english
+        description: "The English translation of the product category name."
+        data_tests:
+          - not_null
+  - name: stg_sellers
+    description: "This model represents the sellers data from the Olist dataset, including seller ID and seller zip code prefix."
+    columns:
+      - name: seller_id
+        description: "The unique identifier for each seller."
+        data_tests:
+          - not_null
+          - unique
+      - name: zip_code_prefix
+        description: "The zip code prefix of the seller's location."
+        data_tests:
+          - not_null        

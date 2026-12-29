@@ -1,3 +1,5 @@
+--run on sql editor on databricks workspace to create the bronze tables for olist dataset
+
 CREATE SCHEMA IF NOT EXISTS workspace.olist_bronze;
 
 -- 1. Orders

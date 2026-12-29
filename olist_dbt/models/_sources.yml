@@ -1,0 +1,25 @@
+version: 2
+sources:
+  - name: olist
+    catalog: workspace
+    schema: olist_bronze
+    description: "This source contains the raw data from the Olist dataset, which is stored in the bronze layer of the data lake."
+    tables:
+      - name: orders
+        description: "This table contains information about customer orders, including order ID, customer ID, order status, and order date." 
+      - name: customers
+        description: "This table contains information about customers, including customer ID, customer unique ID, and customer zip code prefix."
+      - name: order_items
+        description: "This table contains information about items in each order, including order ID, product ID, seller ID, and shipping limit date."
+      - name: order_payments
+        description: "This table contains information about payments for each order, including order ID, payment type, payment value, and payment installment count."
+      - name: order_reviews
+        description: "This table contains information about reviews for each order, including review ID, order ID, review score, and review comment."
+      - name: products
+        description: "This table contains information about products sold on Olist, including product ID, product category name, and product name."
+      - name: sellers
+        description: "This table contains information about sellers on Olist, including seller ID and seller zip code prefix."
+      - name: geolocation
+        description: "This table contains information about geolocation data for customers and sellers, including zip code prefix and city."
+      - name: product_category_name_translation
+        description: "This table contains translations of product category names from Portuguese to English."
